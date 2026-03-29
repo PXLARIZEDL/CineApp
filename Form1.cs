@@ -8,15 +8,18 @@ public partial class Form1 : Form
 {
     private readonly PeliculaController _peliculaController;
     private readonly ReservaController  _reservaController;
+    private readonly ReservaService     _reservaService;
+    private readonly FacturaService     _facturaService;
     private Pelicula? _peliculaSeleccionada;
 
     public Form1()
     {
         InitializeComponent();
         var peliculaService = new PeliculaService();
-        var reservaService  = new ReservaService();
+        _reservaService     = new ReservaService();
+        _facturaService     = new FacturaService();
         _peliculaController = new PeliculaController(peliculaService);
-        _reservaController  = new ReservaController(reservaService);
+        _reservaController  = new ReservaController(_reservaService);
         ConectarEventos();
         CargarDatosIniciales();
     }
@@ -32,6 +35,7 @@ public partial class Form1 : Form
         btnReservar.Click                 += OnReservarClick;
         btnLimpiar.Click                  += OnLimpiarClick;
         btnAgregarPelicula.Click          += OnAgregarPeliculaClick;
+        btnVerFactura.Click               += OnVerFacturaClick;
     }
 
     private void CargarDatosIniciales()
@@ -43,12 +47,22 @@ public partial class Form1 : Form
             cmbGenero.Items.AddRange(generos.ToArray());
             cmbGenero.SelectedIndex = 0;
             RefrescarLista(_peliculaController.ObtenerTodasLasPeliculas());
+            CargarHistorial();
         }
         catch (Exception ex)
         {
             MessageBox.Show($"Error al cargar los datos:\n\n{ex.Message}",
                 "Error de inicio", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
+    }
+
+    private void CargarHistorial()
+    {
+        lstReservas.Items.Clear();
+        var reservas = _reservaService.ObtenerTodas();
+        reservas.Reverse();
+        foreach (var r in reservas)
+            lstReservas.Items.Add(r.ResumenReserva);
     }
 
     private void OnBusquedaChanged(object? sender, EventArgs e) =>
@@ -76,8 +90,8 @@ public partial class Form1 : Form
     {
         if (_peliculaSeleccionada is null)
         {
-            MessageBox.Show("Seleccione una pelicula de la cartelera.",
-                "Sin pelicula", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show("Seleccione una pelicula.", "Aviso",
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
 
@@ -95,22 +109,43 @@ public partial class Form1 : Form
             LimpiarFormulario();
 
             var resp = MessageBox.Show(
-                "Reserva confirmada.\n\nDesea generar e imprimir la factura?",
-                "Reserva Exitosa",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
+                "Reserva confirmada.\n\nDesea ver la factura ahora?",
+                "Exito", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             if (resp == DialogResult.Yes && resultado.Factura != null)
             {
-                using var formFactura = new FormFactura(resultado.Factura);
-                formFactura.ShowDialog(this);
+                using var f = new FormFactura(resultado.Factura);
+                f.ShowDialog(this);
             }
         }
         else
         {
-            MessageBox.Show(resultado.Mensaje, "Error en la reserva",
+            MessageBox.Show(resultado.Mensaje, "Error",
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
+    }
+
+    private void OnVerFacturaClick(object? sender, EventArgs e)
+    {
+        int idx = lstReservas.SelectedIndex;
+        if (idx < 0)
+        {
+            MessageBox.Show("Seleccione una reserva del historial primero.",
+                "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+
+        // El historial está en orden inverso, calcular índice real
+        var todasReservas = _reservaService.ObtenerTodas();
+        int idxReal       = todasReservas.Count - 1 - idx;
+
+        if (idxReal < 0 || idxReal >= todasReservas.Count) return;
+
+        var reserva  = todasReservas[idxReal];
+        var factura  = _facturaService.GenerarFactura(reserva);
+
+        using var formFactura = new FormFactura(factura);
+        formFactura.ShowDialog(this);
     }
 
     private void OnLimpiarClick(object? sender, EventArgs e) => LimpiarFormulario();
@@ -128,12 +163,12 @@ public partial class Form1 : Form
                     .FirstOrDefault(p => p.Titulo == form.PeliculaNueva.Titulo);
                 if (nueva != null) lstPeliculas.SelectedItem = nueva;
                 MessageBox.Show($"{form.PeliculaNueva.Titulo} agregada.",
-                    "Pelicula agregada", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    "Listo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error al guardar:\n{ex.Message}",
-                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Error:\n{ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
     }

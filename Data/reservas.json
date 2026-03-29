@@ -1,0 +1,58 @@
+[
+  {
+    "Id": 1,
+    "Pelicula": {
+      "Id": 4,
+      "Titulo": "Oppenheimer",
+      "Genero": "Drama Hist\u00F3rico",
+      "Duracion": 180,
+      "Clasificacion": "R",
+      "Director": "Christopher Nolan",
+      "Sinopsis": "La historia del f\u00EDsico J. Robert Oppenheimer y el desarrollo de la bomba at\u00F3mica.",
+      "Horarios": [
+        "12:00",
+        "16:00",
+        "20:30"
+      ],
+      "Precio": 400.00,
+      "PrecioVIP": 600.00,
+      "DuracionFormateada": "3h 0min",
+      "HorariosTexto": "12:00 | 16:00 | 20:30"
+    },
+    "NombreCliente": "ukuk",
+    "HorarioElegido": "12:00",
+    "TipoAsiento": "General",
+    "CantidadBoletos": 1,
+    "FechaReserva": "2026-03-29T19:30:34.1945804-04:00",
+    "TotalAPagar": 400.00,
+    "ResumenReserva": "[#0001]  Oppenheimer                   12:00  |  General  x1  |  RD$400.00  |  ukuk"
+  },
+  {
+    "Id": 2,
+    "Pelicula": {
+      "Id": 5,
+      "Titulo": "Spider-Man: No Way Home",
+      "Genero": "Acci\u00F3n / Aventura",
+      "Duracion": 148,
+      "Clasificacion": "PG-13",
+      "Director": "Jon Watts",
+      "Sinopsis": "Peter Parker pide ayuda al Doctor Strange y abre el multiverso.",
+      "Horarios": [
+        "14:30",
+        "18:30",
+        "22:00"
+      ],
+      "Precio": 360.00,
+      "PrecioVIP": 560.00,
+      "DuracionFormateada": "2h 28min",
+      "HorariosTexto": "14:30 | 18:30 | 22:00"
+    },
+    "NombreCliente": "kuku",
+    "HorarioElegido": "14:30",
+    "TipoAsiento": "General",
+    "CantidadBoletos": 1,
+    "FechaReserva": "2026-03-29T19:30:55.4523925-04:00",
+    "TotalAPagar": 360.00,
+    "ResumenReserva": "[#0002]  Spider-Man: No Way Home       14:30  |  General  x1  |  RD$360.00  |  kuku"
+  }
+]

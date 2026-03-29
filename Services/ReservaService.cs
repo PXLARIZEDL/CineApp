@@ -1,13 +1,35 @@
-﻿using CineApp.Models;
+﻿using System.Text.Json;
+using CineApp.Models;
 
 namespace CineApp.Services;
 
 public class ReservaService
 {
-    private readonly List<Reserva> _reservas = new();
-    private int _contador = 1;
+    private readonly string _rutaArchivo;
+    private List<Reserva>   _reservas;
+    private int             _contador;
 
-    public Reserva CrearReserva(Pelicula pelicula, string nombreCliente, string horario, string tipoAsiento, int cantidad)
+    private static readonly JsonSerializerOptions _opts = new()
+    {
+        PropertyNameCaseInsensitive = true,
+        WriteIndented = true
+    };
+
+    public ReservaService()
+    {
+        string baseDir      = AppContext.BaseDirectory;
+        string raizProyecto = Path.GetFullPath(Path.Combine(baseDir, "..", "..", ".."));
+        _rutaArchivo        = Path.Combine(raizProyecto, "Data", "reservas.json");
+
+        if (!File.Exists(_rutaArchivo))
+            File.WriteAllText(_rutaArchivo, "[]");
+
+        _reservas = CargarDesdeJSON();
+        _contador = _reservas.Count > 0 ? _reservas.Max(r => r.Id) + 1 : 1;
+    }
+
+    public Reserva CrearReserva(Pelicula pelicula, string nombreCliente,
+        string horario, string tipoAsiento, int cantidad)
     {
         if (string.IsNullOrWhiteSpace(nombreCliente) || nombreCliente.Trim().Length < 3)
             throw new ArgumentException("El nombre debe tener al menos 3 caracteres.");
@@ -26,15 +48,19 @@ public class ReservaService
             CantidadBoletos = cantidad,
             FechaReserva    = DateTime.Now
         };
+
         _reservas.Add(reserva);
+        GuardarEnJSON();
         return reserva;
     }
+
+    public List<Reserva> ObtenerTodas() => new(_reservas);
 
     public decimal CalcularTotal(Pelicula p, string tipo, int cantidad) =>
         (tipo == "VIP" ? p.PrecioVIP : p.Precio) * cantidad;
 
     public string GenerarConfirmacion(Reserva r) =>
-        $"RESERVA CONFIRMADA\n\n" +
+        $"Reserva confirmada\n\n" +
         $"Pelicula:  {r.Pelicula.Titulo}\n" +
         $"Cliente:   {r.NombreCliente}\n" +
         $"Horario:   {r.HorarioElegido}\n" +
@@ -42,4 +68,19 @@ public class ReservaService
         $"Boletos:   {r.CantidadBoletos}\n" +
         $"Total:     RD${r.TotalAPagar:N2}\n" +
         $"Codigo:    #{r.Id:D4}";
+
+    private List<Reserva> CargarDesdeJSON()
+    {
+        try
+        {
+            string json = File.ReadAllText(_rutaArchivo);
+            return JsonSerializer.Deserialize<List<Reserva>>(json, _opts) ?? new();
+        }
+        catch { return new(); }
+    }
+
+    private void GuardarEnJSON()
+    {
+        File.WriteAllText(_rutaArchivo, JsonSerializer.Serialize(_reservas, _opts));
+    }
 }

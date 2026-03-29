@@ -16,3 +16,4 @@ C:\Users\ricar\CineApp\obj\Debug\net9.0-windows\CineApp.pdb
 C:\Users\ricar\CineApp\obj\Debug\net9.0-windows\CineApp.genruntimeconfig.cache
 C:\Users\ricar\CineApp\obj\Debug\net9.0-windows\ref\CineApp.dll
 C:\Users\ricar\CineApp\bin\Debug\net9.0-windows\Data\peliculas.json
+C:\Users\ricar\CineApp\obj\Debug\net9.0-windows\CineApp.sourcelink.json
