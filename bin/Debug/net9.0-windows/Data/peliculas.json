@@ -1,0 +1,108 @@
+[
+  {
+    "Id": 1,
+    "Titulo": "Inception",
+    "Genero": "Ciencia Ficci\u00F3n",
+    "Duracion": 148,
+    "Clasificacion": "PG-13",
+    "Director": "Christopher Nolan",
+    "Sinopsis": "Un ladr\u00F3n que roba secretos corporativos mediante tecnolog\u00EDa de sue\u00F1os compartidos.",
+    "Horarios": [
+      "14:00",
+      "17:30",
+      "21:00"
+    ],
+    "Precio": 350.00,
+    "PrecioVIP": 550.00,
+    "DuracionFormateada": "2h 28min",
+    "HorariosTexto": "14:00 | 17:30 | 21:00"
+  },
+  {
+    "Id": 2,
+    "Titulo": "The Batman",
+    "Genero": "Acci\u00F3n / Drama",
+    "Duracion": 176,
+    "Clasificacion": "PG-13",
+    "Director": "Matt Reeves",
+    "Sinopsis": "Bruce Wayne investiga la corrupci\u00F3n en Gotham mientras enfrenta al Acertijo.",
+    "Horarios": [
+      "13:00",
+      "16:30",
+      "20:00"
+    ],
+    "Precio": 380.00,
+    "PrecioVIP": 580.00,
+    "DuracionFormateada": "2h 56min",
+    "HorariosTexto": "13:00 | 16:30 | 20:00"
+  },
+  {
+    "Id": 3,
+    "Titulo": "Everything Everywhere All at Once",
+    "Genero": "Comedia / Ciencia Ficci\u00F3n",
+    "Duracion": 139,
+    "Clasificacion": "R",
+    "Director": "Daniel Kwan, Daniel Scheinert",
+    "Sinopsis": "Una lavandera recorre el multiverso para salvar la existencia.",
+    "Horarios": [
+      "15:00",
+      "18:00",
+      "21:30"
+    ],
+    "Precio": 320.00,
+    "PrecioVIP": 520.00,
+    "DuracionFormateada": "2h 19min",
+    "HorariosTexto": "15:00 | 18:00 | 21:30"
+  },
+  {
+    "Id": 4,
+    "Titulo": "Oppenheimer",
+    "Genero": "Drama Hist\u00F3rico",
+    "Duracion": 180,
+    "Clasificacion": "R",
+    "Director": "Christopher Nolan",
+    "Sinopsis": "La historia del f\u00EDsico J. Robert Oppenheimer y el desarrollo de la bomba at\u00F3mica.",
+    "Horarios": [
+      "12:00",
+      "16:00",
+      "20:30"
+    ],
+    "Precio": 400.00,
+    "PrecioVIP": 600.00,
+    "DuracionFormateada": "3h 0min",
+    "HorariosTexto": "12:00 | 16:00 | 20:30"
+  },
+  {
+    "Id": 5,
+    "Titulo": "Spider-Man: No Way Home",
+    "Genero": "Acci\u00F3n / Aventura",
+    "Duracion": 148,
+    "Clasificacion": "PG-13",
+    "Director": "Jon Watts",
+    "Sinopsis": "Peter Parker pide ayuda al Doctor Strange y abre el multiverso.",
+    "Horarios": [
+      "14:30",
+      "18:30",
+      "22:00"
+    ],
+    "Precio": 360.00,
+    "PrecioVIP": 560.00,
+    "DuracionFormateada": "2h 28min",
+    "HorariosTexto": "14:30 | 18:30 | 22:00"
+  },
+  {
+    "Id": 6,
+    "Titulo": "a",
+    "Genero": "a",
+    "Duracion": 120,
+    "Clasificacion": "PG-13",
+    "Director": "fefef",
+    "Sinopsis": "fefefefef",
+    "Horarios": [
+      "44344"
+    ],
+    "Precio": 34344,
+    "PrecioVIP": 34343434,
+    "DuracionFormateada": "2h 0min",
+    "HorariosTexto": "44344"
+  }
+]
